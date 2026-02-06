@@ -28,6 +28,10 @@ x-environment:
   # Telemetry settings
   ENABLE_TELEMETRY: "${ENABLE_TELEMETRY}"
   # ...your customizations go here
+  AWS_STORAGE_BUCKET_NAME: "orion.taiga.media"
+  AWS_ACCESS_KEY_ID: ""
+  AWS_SECRET_ACCESS_KEY: ""
+  AWS_DEFAULT_REGION: "us-east-1"
 
 x-volumes:
   &default-back-volumes
@@ -55,7 +59,6 @@ services:
       - taiga
 
   taiga-back:
-    # image: docker.io/taigaio/taiga-back:latest
     build:
       context: ../taiga-back
       dockerfile: docker/Dockerfile
@@ -73,7 +76,6 @@ services:
         condition: service_started
 
   taiga-async:
-    # image: docker.io/taigaio/taiga-back:latest
     build:
       context: ../taiga-back
       dockerfile: docker/Dockerfile
@@ -105,7 +107,10 @@ services:
       - taiga
 
   taiga-front:
-    image: docker.io/taigaio/taiga-front:latest
+    build:
+      context: ../taiga-front
+      dockerfile: docker/Dockerfile
+    image: taiga-front-local:dev
     environment:
       TAIGA_URL: "${TAIGA_SCHEME}://${TAIGA_DOMAIN}"
       TAIGA_WEBSOCKETS_URL: "${WEBSOCKETS_SCHEME}://${TAIGA_DOMAIN}"
@@ -117,7 +122,10 @@ services:
     #   - ./conf.json:/usr/share/nginx/html/conf.json
 
   taiga-events:
-    image: docker.io/taigaio/taiga-events:latest
+    build:
+      context: ../taiga-events
+      dockerfile: docker/Dockerfile
+    image: taiga-events-local:dev
     environment:
       RABBITMQ_USER: "${RABBITMQ_USER}"
       RABBITMQ_PASS: "${RABBITMQ_PASS}"
@@ -142,7 +150,10 @@ services:
       - taiga
 
   taiga-protected:
-    image: docker.io/taigaio/taiga-protected:latest
+    build:
+      context: ../taiga-protected
+      dockerfile: docker/Dockerfile
+    image: taiga-protected-local:dev
     environment:
       MAX_AGE: "${ATTACHMENTS_MAX_AGE}"
       SECRET_KEY: "${SECRET_KEY}"
@@ -165,13 +176,6 @@ services:
       - taiga-front
       - taiga-back
       - taiga-events
-
-# volumes:
-#   taiga-static-data:
-#   taiga-media-data:
-#   taiga-db-data:
-#   taiga-async-rabbitmq-data:
-#   taiga-events-rabbitmq-data:
 
 networks:
   taiga:
