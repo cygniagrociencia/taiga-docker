@@ -122,6 +122,7 @@ services:
     #   - ./conf.json:/usr/share/nginx/html/conf.json
 
   taiga-events:
+    restart: on-failure
     build:
       context: ../taiga-events
       dockerfile: docker/Dockerfile
