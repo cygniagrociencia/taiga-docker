@@ -115,6 +115,7 @@ services:
       TAIGA_URL: "${TAIGA_SCHEME}://${TAIGA_DOMAIN}"
       TAIGA_WEBSOCKETS_URL: "${WEBSOCKETS_SCHEME}://${TAIGA_DOMAIN}"
       TAIGA_SUBPATH: "${SUBPATH}"
+      DEFAULT_THEME: "${DEFAULT_THEME:-orion}"
       # ...your customizations go here
     networks:
       - taiga
